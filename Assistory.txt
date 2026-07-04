@@ -1,0 +1,190 @@
+What I built (in your folder)
+A complete web-based UI for an Election Voting Database System, with a real relational database-backed API:
+
+Backend API (server/): Node.js + Express + Prisma (SQLite by default)
+Web UI (web/): React + Vite + Tailwind (modern, responsive, voter + admin flows)
+Database rules enforced: one vote per voter per election via a DB unique constraint
+How to run it
+1) API + Database
+cd "C:\Users\hp\Desktop\RDBMS Election Voting Database System\server"
+npm install
+npx prisma migrate dev --name init
+npx prisma db seed
+npm run dev
+API runs at http://localhost:4000
+
+2) Web UI (new terminal)
+cd "C:\Users\hp\Desktop\RDBMS Election Voting Database System\web"
+npm install
+npm run dev Web UI runs at http://localhost:5173
+
+Demo accounts (already seeded)
+Admin: admin@demo.com / Admin@123
+Voter: voter1@demo.com / Voter@123
+UI features included
+Login page (demo quick-fill buttons)
+Voter dashboard: list elections + status (UPCOMING / OPEN / CLOSED)
+Ballot page: select candidate + submit vote (locks after voting)
+Results page: live counts + simple bar visualization
+Admin console: create elections, add candidates, publish elections
+Key files
+DB schema: server/prisma/schema.prisma
+API server: server/src/index.js
+UI routes: web/src/App.jsx
+Pages: web/src/pages/*
+
+
+
+Screenshots you should take (exactly matching your report)
+Figure 1: Home Page
+Open: http://localhost:5173/login
+Take screenshot of the Login page.
+Figure 2: Voter Registration Page
+Open: http://localhost:5173/register
+Take screenshot of the Voter registration form.
+Figure 3: Candidate Registration Page
+Open: http://localhost:5173/admin
+Login as admin first: admin@demo.com / Admin@123
+In Admin page, find “Class Representative (Draft)”
+Take screenshot showing the Add candidate form and also Edit/Delete buttons in candidate list.
+Figure 4: Voting Page
+Login as voter: voter1@demo.com / Voter@123
+Open: http://localhost:5173/voter
+Click Open ballot on “Student Council President”
+Take screenshot of the ballot page (candidate radio buttons + submit vote).
+Figure 5: Election Results Page
+From the ballot page, click View results
+or directly: http://localhost:5173/elections/<electionId>/results
+Take screenshot of the results (vote counts + bars).
+How to take screenshots (Windows 10)
+Full screen: press PrtScn (paste into Word)
+Select area (best): press Win + Shift + S, drag to select, then paste into Word
+Auto-save to Pictures: press Win + PrtScn (saved in Pictures\Screenshots)
+
+
+Website Running Protocol 
+
+Terminal 1 (API + Database)
+cd "C:\Users\hp\Desktop\RDBMS Election Voting Database System\server"
+npm install
+npx prisma migrate dev
+npx prisma db seed
+npm run dev
+
+Terminal 2 (Web UI)
+cd "C:\Users\hp\Desktop\RDBMS Election Voting Database System\web"
+npm install
+npm run dev
+
+
+Open in browser
+Website: http://localhost:5173
+API health check: http://localhost:4000/health
+
+Your system has three main parts working together:
+
+1️⃣ Database → Prisma + SQLite
+2️⃣ API Server → Node.js + Express
+3️⃣ Frontend → React + Vite + Tailwind
+
+If all three run, the Election Voting System will work.
+
+✅ Steps to Verify It Is Working
+1️⃣ Install Dependencies
+
+Run in both folders:
+
+cd server
+npm install
+cd web
+npm install
+2️⃣ Create Database
+
+Inside server:
+
+npx prisma migrate dev
+
+This will create the SQLite database file (dev.db) and tables:
+
+User
+Election
+Candidate
+Vote
+3️⃣ Seed Sample Data
+npx prisma db seed
+
+This adds:
+
+Admin account
+Voter account
+Sample election
+4️⃣ Run Backend API
+npm run dev
+
+Usually runs on:
+
+http://localhost:3000
+5️⃣ Run Frontend
+
+Open another terminal:
+
+cd web
+npm run dev
+
+Usually runs on:
+
+http://localhost:5173
+🌐 Pages You Can Show
+
+Login page
+
+http://localhost:5173/login
+
+Register voter
+
+http://localhost:5173/register
+
+Admin panel
+
+http://localhost:5173/admin
+
+Election voting page
+
+http://localhost:5173/elections/<electionId>
+
+Results page
+
+http://localhost:5173/elections/<electionId>/results
+🔑 Demo Accounts
+
+Admin 👨‍💼
+
+admin@demo.com
+Admin@123
+
+Voter 🗳️
+
+voter1@demo.com
+Voter@123
+📊 How to Show Database to Professor
+
+Run:
+
+npx prisma studio
+
+This will open the database tables visually.
+
+✅ Conclusion:
+If:
+
+npm run dev works in server
+npm run dev works in web
+npx prisma migrate dev created tables
+
+👉 then your system is working correctly.
+
+To Show databases 
+cd "C:\Users\hp\Desktop\RDBMS Election Voting Database System\server"
+npx prisma migrate dev
+npx prisma studio
+npx prisma db seed

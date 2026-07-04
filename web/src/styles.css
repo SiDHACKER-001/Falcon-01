@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App polish */
+html,
+body {
+  height: 100%;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+}
+

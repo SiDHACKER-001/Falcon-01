@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  VOTER
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      UserRole @default(VOTER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  votes     Vote[]
+}
+
+model Election {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  startsAt    DateTime
+  endsAt      DateTime
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  candidates  Candidate[]
+  votes       Vote[]
+
+  @@index([startsAt, endsAt])
+}
+
+model Candidate {
+  id         String   @id @default(cuid())
+  electionId String
+  name       String
+  party      String?
+  manifesto  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  election   Election @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  votes      Vote[]
+
+  @@index([electionId])
+}
+
+model Vote {
+  id          String   @id @default(cuid())
+  electionId  String
+  candidateId String
+  voterId     String
+  createdAt   DateTime @default(now())
+
+  election    Election  @relation(fields: [electionId], references: [id], onDelete: Cascade)
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  voter       User      @relation(fields: [voterId], references: [id], onDelete: Cascade)
+
+  @@unique([electionId, voterId])
+  @@index([candidateId])
+}
+
